@@ -1,0 +1,27 @@
+# Data: created by the program, or licensed by others
+data/*
+!data/README.md
+!data/history/
+*.sqlite*
+*.parquet
+*.pdf
+
+# The page is rebuilt daily and published by GitHub Actions
+dashboard/index.html
+
+# Notes and backups that stay on this computer
+private/
+
+# Python, environments, and models
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+.cache/
+.env
+
+# Logs, temporary files, and system files
+*.log
+*.tmp
+desktop.ini
+.DS_Store

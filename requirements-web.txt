@@ -1,0 +1,9 @@
+# Exact versions for the daily website update. The first line gives the smaller PyTorch without GPU support.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0
+transformers==5.27.1
+nltk==3.10.4
+beautifulsoup4==4.15.0
+requests==2.34.2
+pandas==3.1.2
+scipy==1.18.1

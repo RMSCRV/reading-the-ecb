@@ -1,0 +1,13 @@
+# Pipeline
+torch>=2.6
+transformers>=4.48
+nltk>=3.9
+beautifulsoup4>=4.12
+requests>=2.32
+pandas>=2.2
+scipy>=1.13
+# Tests and validation
+pytest>=8
+scikit-learn>=1.5
+pyarrow>=16
+tabulate>=0.9

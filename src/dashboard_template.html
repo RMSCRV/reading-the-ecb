@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}: {{SUBTITLE}}</title>
+<style>
+body { margin: 0 auto; max-width: 960px; padding: 24px 20px 60px; background: #fff; color: #222;
+       font: 15px/1.5 Arial, Helvetica, sans-serif; }
+h1 { font-size: 24px; margin: 0 0 4px; }
+h1 span { font-weight: normal; }
+h2 { font-size: 18px; margin: 40px 0 4px; }
+h3 { font-size: 15px; margin: 22px 0 4px; }
+p, ol, ul { margin: 6px 0; max-width: 760px; }
+ol, ul { padding-left: 22px; }
+li { margin: 4px 0; }
+a { color: #1a4f8a; }
+nav { display: flex; gap: 24px; border-bottom: 1px solid #ddd; margin: 10px 0 14px; }
+nav a { color: #666; text-decoration: none; padding: 6px 0; margin-bottom: -1px; border-bottom: 2px solid transparent; }
+nav a[aria-current] { color: #222; font-weight: bold; border-color: #222; }
+#about h2 { margin-top: 24px; }
+footer { border-top: 1px solid #ddd; margin-top: 48px; padding-top: 12px; color: #666; font-size: 13px; }
+.note { color: #666; font-size: 13px; }
+#warning { color: #a12a1f; }
+.scroll { overflow-x: auto; }
+dl { margin: 10px 0; display: grid; grid-template-columns: 170px 1fr; }
+dt, dd { margin: 0; padding: 7px 0; border-top: 1px solid #ddd; }
+dt { font-weight: bold; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 8px; }
+th { text-align: left; font-weight: bold; border-bottom: 1px solid #222; padding: 5px 8px; vertical-align: bottom; }
+td { border-bottom: 1px solid #ddd; padding: 5px 8px; vertical-align: top; }
+.num { text-align: right; white-space: nowrap; }
+.none { color: #999; }
+.nowrap { white-space: nowrap; }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.quote { margin: 0 0 14px; padding-left: 12px; border-left: 3px solid #c44e46; }
+.quote.dovish { border-color: #3a76af; }
+th button { font: inherit; font-weight: bold; background: none; border: 0; padding: 0; cursor: pointer; color: #222; text-decoration: underline; }
+select, input { font: inherit; font-size: 14px; }
+.controls { margin: 8px 0; }
+.controls label { margin-right: 16px; }
+/* The list shows 10 rows: a heading of 34px and 10 rows of 37px. */
+#box { height: 404px; overflow: auto; border-bottom: 1px solid #222; margin-top: 8px; }
+#list { margin: 0; border-collapse: separate; border-spacing: 0; table-layout: fixed; min-width: 860px; }
+#list th { position: sticky; top: 0; background: #fff; height: 34px; padding: 0 8px; box-sizing: border-box; vertical-align: middle; }
+#list tr.row td { height: 37px; padding: 0 8px; box-sizing: border-box; vertical-align: middle;
+                  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.details td { padding: 8px 8px 14px 24px; }
+.details ul { margin: 2px 0 8px; padding-left: 18px; }
+svg { width: 100%; min-width: 760px; height: auto; display: block; margin-top: 8px; font: 12px Arial, Helvetica, sans-serif; }
+svg text { fill: #666; }
+svg .name { fill: #222; }
+.grid { stroke: #e6e6e6; }
+.zero { stroke: #888; }
+.average { stroke: #888; stroke-dasharray: 4 3; }
+.line { fill: none; stroke: #222; stroke-width: 2; }
+.mean { stroke: #222; stroke-width: 3; }
+.hawk { fill: #c44e46; }
+.dove { fill: #3a76af; }
+#history .speech { fill: #ddd; }
+#history .all .speech { fill: #333; }
+#history .first .speech { fill: #222; }
+#history .second .speech { fill: #c77700; }
+.trend, .band, .link, .under { display: none; }
+.trend { fill: none; stroke-width: 2.5; }
+.band { fill-opacity: .13; }
+.first .trend { display: inline; stroke: #222; }
+.second .trend { display: inline; stroke: #c77700; }
+/* A white line under each curve keeps it readable among the marks. */
+.first .under, .second .under { display: inline; fill: none; stroke: #fff; stroke-width: 5; }
+.first .link, .second .link { display: inline; fill: none; stroke: #222; stroke-width: 1.5; stroke-dasharray: 3 4; }
+.second .link { stroke: #c77700; }
+table.short { width: auto; }
+table.short th, table.short td { padding-right: 28px; }
+#reading { border: 2px solid #222; padding: 20px 20px 10px; margin: 24px 0 8px; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); }
+.three > div { padding: 0 20px; border-left: 1px solid #ddd; }
+.three > div:first-child { padding-left: 0; border: 0; }
+.three h3 { margin: 0; }
+.three p { margin: 0; }
+.three .big { font-size: 64px; line-height: 1.15; font-weight: bold; letter-spacing: -2px; white-space: nowrap; }
+.big.hawkish { color: #c44e46; }
+.big.dovish { color: #3a76af; }
+.arrow { font-size: 34px; vertical-align: 9px; margin-right: 8px; letter-spacing: 0; }
+.three .words { font-size: 18px; font-weight: bold; margin-bottom: 4px; }
+#reading svg { min-width: 0; margin-top: 18px; }
+#reading polygon { fill-opacity: .28; }
+#reading polyline { fill: none; stroke-width: 2; }
+#reading .hawkish polygon, .point.hawkish { fill: #c44e46; }
+#reading .dovish polygon, .point.dovish { fill: #3a76af; }
+#reading .hawkish polyline { stroke: #c44e46; }
+#reading .dovish polyline { stroke: #3a76af; }
+.now-label { font-size: 15px; font-weight: bold; fill: #222; }
+.first .band { display: inline; fill: #222; }
+.second .band { display: inline; fill: #c77700; }
+.sentiment { stroke: #3a76af; }
+.latest { stroke: #c44e46; stroke-width: 3; }
+.bar { display: inline-block; width: 3px; height: 13px; background: #222; vertical-align: -2px; }
+.bar.latest { background: #c44e46; }
+.heat th { white-space: normal; }
+.heat td, .heat th { padding: 5px 6px; }
+.heat td { border-bottom-color: #f2f2f2; }
+.frame[hidden] { display: none; }
+.ramp { display: inline-block; width: 90px; height: 10px; border: 1px solid #ddd; background: linear-gradient(to right, #fff, rgba(208,52,44,.85)); }
+.total td { border-top: 1px solid #222; font-weight: bold; }
+.key { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.key.first { background: #222; }
+.key.second { background: #c77700; }
+.now { fill: #333; }
+.old { fill: #bbb; }
+.plain { fill: #a9a9a9; }
+/* The invisible outline makes the marks easier to point at. */
+svg a circle, svg a rect { fill-opacity: .7; stroke: transparent; stroke-width: 7; cursor: pointer; }
+svg a:hover circle, svg a:hover rect, svg a:focus circle, svg a:focus rect { fill-opacity: 1; stroke: #222; stroke-width: 1.5; }
+svg a:focus { outline: none; }
+svg a .hit, svg a:hover .hit, svg a:focus .hit, .hit { fill: transparent; stroke: none; }
+#tip { position: absolute; display: none; max-width: 300px; background: #fff; border: 1px solid #888; padding: 6px 9px; font-size: 13px; line-height: 1.4; z-index: 2; }
+@media (max-width: 640px) { .columns, dl, .three { grid-template-columns: 1fr; } .three > div { border: 0; padding: 0 0 14px; } dd { border: 0; padding-top: 0; } }
+</style>
+</head>
+<body>
+<h1>{{TITLE}}: <span>{{SUBTITLE}}</span></h1>
+<nav><a href="#dashboard">Dashboard</a><a href="#about">About</a></nav>
+<main id="dashboard">
+<p class="note">Last checked <span id="checked"></span>. <span id="warning"></span></p>
+<p>How hawkish or dovish is each ECB speech and press conference? The score is the number of
+hawkish sentences minus dovish sentences, divided by all sentences. It runs from &minus;1 (all
+dovish) to +1 (all hawkish).</p>
+
+{{READING}}
+
+<h2>Main results</h2>
+<p class="note">Recent means the last {{RECENT}} days. The year before means the 12 months before that. Recalculated at every update.</p>
+{{HEADLINES}}
+
+<h2>Evolution</h2>
+<p class="note">Circles are speeches and squares are press conferences. Red is above the overall speech average ({{AVERAGE}}, dashed) and
+blue is below it. The black line is the average across speakers between two policy meetings. Point at a mark for details, or select it to open the ECB page.</p>
+{{EVOLUTION}}
+
+<h2>Interest rate and speeches</h2>
+<p class="note">Black: the deposit facility rate. Blue: speeches between two meetings, averaged per speaker and then across speakers, drawn at the later meeting.</p>
+{{RATE}}
+
+<h2>Comparing speakers</h2>
+<h3>Spread of scores</h3>
+<p class="note">Each circle is one speech on monetary policy, dark for the past 12 months. Marks need at least {{LAST}} speeches. The dashed line is the mean of all speeches by all
+speakers since {{FIRST_YEAR}}. Speakers served in different years, so &ldquo;Vs peers&rdquo; gives the mean distance from the others who spoke between the same meetings.</p>
+<p class="note"><span class="bar"></span> Mean of all speeches by this speaker &nbsp; <span class="bar latest"></span> Mean of the speaker&rsquo;s last {{LAST}} speeches</p>
+{{SPREAD}}
+<h3>Speakers over time</h3>
+<p class="note">Choose speakers to compare. The curve follows the speeches around each date, those within about three months counting most, and the band is its 95% confidence band.
+Dashed links cross periods with too few speeches. Speakers need at least {{MIN_TREND}} speeches for a curve.</p>
+{{HISTORY}}
+<h3>Between recent policy meetings</h3>
+<p class="note">Average score per speaker, with the number of speeches in brackets. Red is above the average of this table and blue is below it. A dash means no speech on monetary
+policy. The last row is the blue line in the interest rate chart. A new column starts after each policy meeting.</p>
+{{SPEAKERS}}
+<h3>Disagreement</h3>
+<p class="note">Interquartile range of the speakers&rsquo; average scores between two meetings, following the
+dispersion idea of Ahrens and McMahon (2021). Periods with fewer than {{MIN_SPEAKERS}} speakers are left blank.</p>
+{{DISAGREEMENT}}
+
+<h2>Topics and sources of tilt</h2>
+<h3>What pushes the score, by topic</h3>
+<p class="note">Last {{RECENT}} days. Red and blue bars show how much hawkish and dovish sentences on a topic add to the overall score, and the black mark is the net.
+&ldquo;Before&rdquo; is the net in the year before. Net values add up to the overall score.</p>
+{{TOPICS}}
+<h3>What pushes the score, by group concerned</h3>
+<p class="note">Same period and same reading, by the group a hawkish or dovish sentence is about.</p>
+{{AGENTS}}
+<h3>How often each topic comes up</h3>
+<p class="note">Share of sentences that mention the topic, in documents on monetary policy. Darker red means mentioned more often, not more hawkish.</p>
+{{TOPIC_HISTORY}}
+
+<h2>Key signals</h2>
+<p class="note">The sentences on monetary policy that the model was most certain about in the last {{RECENT}} days.</p>
+{{SIGNALS}}
+
+<h2>All speeches and press conferences</h2>
+<div class="controls">
+<label>Speaker <select id="speaker"><option value="">All</option>{{SPEAKER_OPTIONS}}</select></label>
+<label>Type <select id="kind"><option value="">All</option><option value="speech">Speeches</option><option value="statement">Press conferences</option><option value="answers">Answers by other board members</option></select></label>
+<label><input type="checkbox" id="policy" checked> Monetary policy only</label>
+</div>
+<p class="note"><span id="count"></span> Scroll for more. Select a column heading to sort, or &ldquo;Show&rdquo; to read sentences behind a score.</p>
+<div id="box" tabindex="0" role="region" aria-label="List of speeches and press conferences"><table id="list">
+<colgroup><col style="width:100px"><col style="width:150px"><col><col style="width:75px"><col style="width:145px"><col style="width:90px"></colgroup>
+<thead><tr>
+<th><button data-key="date">Date</button></th>
+<th><button data-key="speaker">Speaker</button></th>
+<th><button data-key="title">Title</button></th>
+<th class="num"><button data-key="score">Score</button></th>
+<th class="num"><button data-key="z">Against own past</button></th>
+<th>Sentences</th>
+</tr></thead><tbody></tbody></table></div>
+
+<h2>Method</h2>
+<p><b>Corpus.</b> Speeches and monetary policy press conferences by members of the ECB&rsquo;s Executive Board since {{FIRST_YEAR}}. Prepared remarks and answers to journalists are both
+kept, because answers often carry guidance on future policy, and each answer counts for the person who gives it. Journalists&rsquo; questions, headings and footnotes are left out.</p>
+<p><b>Classification.</b> {{MODEL}}, a language model trained on labeled central bank sentences, labels each sentence hawkish (favors tighter policy), dovish (favors looser
+policy) or neutral. CentralBankRoBERTa names the group a sentence concerns.</p>
+<p><b>Score.</b> Hawkish minus dovish sentences, divided by all sentences. A speech enters the averages if at least {{POLICY_SHARE}} of its sentences use a monetary policy term.</p>
+<p><b>Aggregation.</b> Between two policy meetings, scores are averaged per speaker and then across speakers, so frequent speakers do not dominate. &ldquo;Against own past&rdquo;
+compares a document with the same speaker&rsquo;s earlier ones, in standard deviations.</p>
+<p><b>Current reading.</b> The average score of all monetary policy speeches and press conferences in the last {{RECENT}} days. Changes compare it with the same average one month and
+one year earlier, in points.</p>
+<p><b>Curves.</b> At each date, a line is fitted to the speaker&rsquo;s speeches around it, with weights that fall with distance in time (local linear regression, standard deviation
+{{SMOOTH}} days). The window is the same for all speakers.</p>
+<p><b>Topics.</b> Keyword lists assign sentences to topics. For contributions to the score, a sentence on several topics is divided equally among them.</p>
+<p><b>Validation.</b> On {{TEST_N}} ECB sentences labeled by Shah et al. (2025), the model reaches a macro F1 of {{TEST_F1}}, where 1 is perfect. Average speech scores before a
+meeting have a rank correlation of {{RATE_R}} with the rate decision taken there ({{RATE_N}} meetings), and of {{RATE_R_LATER}} since {{CHECK_YEAR}} ({{RATE_N_LATER}} meetings).</p>
+<p><b>Limits.</b> Single sentences are often misread, good economic news can be read as hawkish, and the model leans hawkish, so differences between scores mean more than their
+level or sign. Policy language changes over the years, and accuracy may change with it. The model&rsquo;s base was pretrained on central bank speeches up to 2024, so past results are not
+evidence of forecasting skill. The page describes communication and does not forecast decisions.</p>
+</main>
+
+<main id="about" hidden>
+<h2>About</h2>
+<p>I built {{TITLE}} to make the tone of ECB communication easier to follow, compare, and question.</p>
+<p>The site scores speeches and press conferences by members of the ECB&rsquo;s Executive Board since {{FIRST_YEAR}}. It shows how hawkish or dovish they are, how speakers differ,
+and which topics drive the score.</p>
+<p>The site is free to use.</p>
+<p>{{AUTHOR}}</p>
+<h3>Data, models, and privacy</h3>
+<p>The texts come from the ECB&rsquo;s website. Existing language models classify each sentence, and single sentences are often misread. The site describes past communication
+and does not forecast decisions. It was developed with AI assistance.</p>
+<p>The page does not ask for or store personal information. If hosted on GitHub Pages, GitHub may log visitors&rsquo; IP addresses for security.</p>
+</main>
+
+<footer>&copy; {{YEAR}} {{AUTHOR}}. Scores on this page are produced by language models from publicly available ECB speeches and press conferences, and can be wrong. This is an
+independent project. It is not affiliated with the European Central Bank and does not represent its views. Nothing here is investment advice.</footer>
+<div id="tip"></div>
+
+<script>
+const rows = {{ROWS}};
+const checked = new Date("{{CHECKED_ISO}}"), problem = "{{PROBLEM}}";
+const $ = id => document.getElementById(id);
+$("checked").textContent = checked.toLocaleString("en-GB", {dateStyle: "long", timeStyle: "short"});
+const hours = (Date.now() - checked) / 36e5;
+// The page is refreshed daily; 36 hours means that at least one refresh was missed.
+if (hours > 36) $("warning").textContent = "The daily check was missed, so new speeches may be missing.";
+else if (problem) $("warning").textContent = "The last check had errors, so this page may be incomplete.";
+
+const signed = (x, d) => x === null ? "\u2013" : (x > 0 ? "+" : x < 0 ? "\u2212" : "") + Math.abs(x).toFixed(d);
+function link(row) {
+  const a = document.createElement("a");
+  a.href = row.url; a.textContent = a.title = row.title; a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
+// ---- Tabs. The address ends in #about for the second one, so it can be linked.
+function tab() {
+  const about = location.hash === "#about";
+  $("dashboard").hidden = about;
+  $("about").hidden = !about;
+  document.querySelectorAll("nav a").forEach(a => {
+    if ((a.hash === "#about") === about) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  $("tip").style.display = "none";
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", tab);
+tab();
+
+// ---- Hover box. It stays open for a moment, so the pointer can move onto the link.
+const byId = new Map(rows.map(r => [String(r.id), r])), tip = $("tip");
+let closing = 0;
+const keep = () => clearTimeout(closing);
+const close = () => { keep(); closing = setTimeout(() => { tip.style.display = "none"; }, 350); };
+function open(mark) {
+  keep();
+  const row = byId.get(mark.dataset.doc);
+  if (row) tip.replaceChildren(mark.dataset.tip || row.speaker + ", " + row.day + ", " + signed(row.score, 2), document.createElement("br"), link(row));
+  else tip.textContent = mark.dataset.tip;
+  tip.style.display = "block";
+  const m = mark.getBoundingClientRect(), wide = document.documentElement.clientWidth;
+  tip.style.left = Math.max(4, Math.min(m.left + m.width / 2 - tip.offsetWidth / 2, wide - tip.offsetWidth - 4)) + scrollX + "px";
+  const above = m.top - tip.offsetHeight - 4;
+  tip.style.top = (above > 0 ? above : m.bottom + 4) + scrollY + "px";
+}
+document.querySelectorAll("[data-doc], [data-tip]").forEach(mark => {
+  mark.addEventListener("pointerenter", () => open(mark));
+  mark.addEventListener("pointerleave", close);
+  mark.addEventListener("focus", () => open(mark));
+  mark.addEventListener("blur", close);
+  // On a touch screen, the first tap shows the box; the link in it opens the page.
+  mark.addEventListener("click", e => { if (e.pointerType === "touch") { e.preventDefault(); open(mark); } });
+});
+tip.addEventListener("pointerenter", keep);
+tip.addEventListener("pointerleave", close);
+document.addEventListener("keydown", e => { if (e.key === "Escape") tip.style.display = "none"; });
+
+// ---- Speakers over time: show the chosen speakers, on top of the others
+function pick() {
+  const first = $("first").value, second = $("second").value;
+  document.querySelectorAll("#history [data-speaker]").forEach(e => {
+    const name = e.dataset.speaker, one = name === first, two = name === second && !one;
+    e.classList.toggle("first", one);
+    e.classList.toggle("second", two);
+    e.classList.toggle("all", !first && !two);
+    if (e.tagName === "TR") e.hidden = first !== "" && !one && !two;
+    else if (one || two) e.parentNode.append(e);
+  });
+}
+if ($("showformer")) $("showformer").onchange = e => { $("former").hidden = !e.target.checked; };
+if ($("first")) { $("first").onchange = $("second").onchange = pick; pick(); }
+
+if ($("frame")) $("frame").onchange = () => document.querySelectorAll(".frame").forEach((f, i) => { f.hidden = i !== +$("frame").value; });
+
+// ---- Topic table: sort by any column, largest first
+document.querySelectorAll("table.sortable th button").forEach(b => b.onclick = () => {
+  const th = b.closest("th"), body = b.closest("table").tBodies[0], n = th.cellIndex;
+  const up = th.getAttribute("aria-sort") === (n ? "descending" : null);
+  b.closest("tr").querySelectorAll("th").forEach(h => { h.removeAttribute("aria-sort"); h.firstChild.textContent = h.firstChild.textContent.replace(/ [\u2191\u2193]$/, ""); });
+  th.setAttribute("aria-sort", up ? "ascending" : "descending");
+  b.textContent += up ? " \u2191" : " \u2193";
+  const value = tr => n ? +tr.cells[n].dataset.v : tr.cells[0].textContent;
+  [...body.rows].sort((p, q) => (value(p) < value(q) ? -1 : value(p) > value(q) ? 1 : 0) * (up ? 1 : -1)).forEach(tr => body.append(tr));
+});
+
+// ---- Sortable list
+const loaded = Date.now();
+let key = "date", down = true;
+
+function cell(tr, content, cls) {
+  const td = tr.insertCell();
+  if (cls) td.className = cls;
+  td.append(content);
+  return td;
+}
+function details(row, tr) {
+  const extra = document.createElement("tr");
+  extra.className = "details";
+  tr.after(extra);
+  const td = extra.insertCell();
+  td.colSpan = 6;
+  for (const stance of ["hawkish", "dovish"]) {
+    const found = row.sentences.filter(s => s[0] === stance);
+    const p = document.createElement("p"), ul = document.createElement("ul");
+    p.textContent = found.length ? "Clearest " + stance + " sentences, with the group they concern"
+                                 : "No " + stance + " sentences";
+    found.forEach(s => { const li = document.createElement("li"); li.textContent = s[2] + " (" + s[1] + ")"; ul.append(li); });
+    td.append(p, ul);
+  }
+  return extra;
+}
+function draw() {
+  const speaker = $("speaker").value, kind = $("kind").value, policy = $("policy").checked;
+  const shown = rows.filter(r => (!speaker || r.speaker === speaker) && (!kind || r.kind === kind) && (!policy || r.policy));
+  shown.sort((a, b) => {
+    if (a[key] === null || b[key] === null) return (a[key] === null) - (b[key] === null);   // blanks last
+    const c = a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0;
+    return down ? -c : c;
+  });
+  $("count").textContent = shown.length + " documents.";
+  const body = $("list").tBodies[0];
+  body.replaceChildren();
+  shown.forEach(r => {
+    const tr = body.insertRow(), b = document.createElement("button");
+    tr.className = "row";
+    cell(tr, r.date); cell(tr, r.speaker); cell(tr, link(r));
+    cell(tr, signed(r.score, 2), "num"); cell(tr, signed(r.z, 1), "num");
+    b.textContent = "Show";
+    let shownRow = null;
+    b.onclick = () => { if (shownRow) { shownRow.remove(); shownRow = null; } else shownRow = details(r, tr); b.textContent = shownRow ? "Hide" : "Show"; };
+    cell(tr, b);
+  });
+  $("box").scrollTop = 0;
+  document.querySelectorAll("#list th button").forEach(b => {
+    const on = b.dataset.key === key;
+    b.closest("th").setAttribute("aria-sort", on ? (down ? "descending" : "ascending") : "none");
+    b.textContent = b.textContent.replace(/ [\u2191\u2193]$/, "") + (on ? (down ? " \u2193" : " \u2191") : "");
+  });
+}
+document.querySelectorAll("#list th button").forEach(b => b.onclick = () => {
+  if (key === b.dataset.key) down = !down;
+  else { key = b.dataset.key; down = !["speaker", "title"].includes(key); }
+  draw();
+});
+["speaker", "kind", "policy"].forEach(id => $(id).onchange = draw);
+draw();
+// Pick up a newer version of the page, but never while someone is reading it.
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && Date.now() - loaded > 6e5) location.reload();
+});
+setInterval(() => { if (document.hidden) location.reload(); }, 6e5);
+</script>
+</body>
+</html>
